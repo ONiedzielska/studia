@@ -38,6 +38,7 @@ def assess_quality(gray_img):
 
     print("mean brightness:", round(mean, 2))
     print("contrast (std):", round(std, 2))
+    print("thresholds: under<75, over>185, low_contrast<std<40")
 
     is_under = mean < 75
     is_over = mean > 185    
@@ -103,3 +104,4 @@ if improved_bgr is not None:
     out_path = os.path.join(data_dir, "image_improved.png")
     ok = cv2.imwrite(out_path, improved_bgr)
     print("saved image:" if ok else "image save failed:", out_path)
+
